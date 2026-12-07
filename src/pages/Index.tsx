@@ -3,16 +3,84 @@ import SEO from "@/components/SEO";
 import PartnersBand from "@/components/PartnersBand";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Phone, Star, Check, Mail, Rocket, Cpu, ArrowUpRight, Gauge, Milestone, MessagesSquare, Zap, Target, MapPin, Shield } from "lucide-react";
+import {
+  Phone,
+  Star,
+  Check,
+  Mail,
+  Rocket,
+  Cpu,
+  ArrowUpRight,
+  Gauge,
+  Milestone,
+  MessagesSquare,
+  Zap,
+  Target,
+  MapPin,
+  Shield,
+} from "lucide-react";
+import { usePricing } from "@/contexts/PricingContext";
+import { buildQuotePath } from "@/config/pricing";
+import LocationSelector from "@/components/LocationSelector";
 
 const Index = () => {
+  const { market, prices, isSouthAfrica, phoneDisplay, phoneHref } = usePricing();
+
   const mainServices = [
-    { icon: <Zap className="h-6 w-6" />, title: "Web Design", body: "Lead-generating websites built for phones first. 1 page to 15+ pages, live in 7 days.", price: "R2,000+", timeline: "5–7 days", cta: "Get a quote", href: "/services/web-design" },
-    { icon: <Mail className="h-6 w-6" />, title: "Custom Email", body: "Branded business email with Gmail integration. Zero monthly cost, live in under 24 hours.", price: "R500+", timeline: "< 24 hours", cta: "Set up email", href: "/services/custom-email" },
-    { icon: <Rocket className="h-6 w-6" />, title: "SaaS & MVP", body: "Turn your idea into a working platform — booking systems, portals, dashboards, subscriptions.", price: "R25,000+", timeline: "2–4 weeks", cta: "Start my MVP", href: "/services/saas-mvp" },
-    { icon: <Cpu className="h-6 w-6" />, title: "Custom Software", body: "Software built around your workflows. Internal tools, automation, and full company platforms.", price: "R35,000+", timeline: "3–6 weeks", cta: "Get a quote", href: "/services/custom-software" },
-    { icon: <MapPin className="h-6 w-6" />, title: "Google Business", body: "Get found on Google Maps and Search. Profile setup, reviews, photos, and local SEO sorted.", price: "R750+", timeline: "1–2 days", cta: "Get visible", href: "/contact" },
-    { icon: <Shield className="h-6 w-6" />, title: "Website Care", body: "Hosting, security updates, backups, and performance monitoring — all in one monthly plan.", price: "R300+/month", timeline: "Ongoing", cta: "Protect my site", href: "/contact" },
+    {
+      icon: <Zap className="h-6 w-6" />,
+      title: "Web Design",
+      body: "Lead-generating websites built for phones first. 1 page to 15+ pages, live in 7 days.",
+      price: prices.webDesign.essential,
+      timeline: "5–7 days",
+      cta: "Get a quote",
+      href: "/services/web-design",
+    },
+    {
+      icon: <Mail className="h-6 w-6" />,
+      title: "Custom Email",
+      body: "Branded business email with Gmail integration. Zero monthly cost, live in under 24 hours.",
+      price: prices.customEmail.single,
+      timeline: "< 24 hours",
+      cta: "Set up email",
+      href: "/services/custom-email",
+    },
+    {
+      icon: <Rocket className="h-6 w-6" />,
+      title: "SaaS & MVP",
+      body: "Turn your idea into a working platform — booking systems, portals, dashboards, subscriptions.",
+      price: prices.saasMvp.starterMvp,
+      timeline: "2–4 weeks",
+      cta: "Start my MVP",
+      href: "/services/saas-mvp",
+    },
+    {
+      icon: <Cpu className="h-6 w-6" />,
+      title: "Custom Software",
+      body: "Software built around your workflows. Internal tools, automation, and full company platforms.",
+      price: prices.customSoftware.business,
+      timeline: "3–6 weeks",
+      cta: "Get a quote",
+      href: "/services/custom-software",
+    },
+    {
+      icon: <MapPin className="h-6 w-6" />,
+      title: "Google Business",
+      body: "Get found on Google Maps and Search. Profile setup, reviews, photos, and local SEO sorted.",
+      price: prices.googleBusiness.startingPrice,
+      timeline: "1–2 days",
+      cta: "Get visible",
+      href: buildQuotePath("google-business", "profile-setup"),
+    },
+    {
+      icon: <Shield className="h-6 w-6" />,
+      title: "Website Care",
+      body: "Hosting, security updates, backups, and performance monitoring — all in one monthly plan.",
+      price: prices.websiteCare.basic,
+      timeline: "Ongoing",
+      cta: "Protect my site",
+      href: buildQuotePath("website-care", "basic"),
+    },
   ];
 
   const industries = [
@@ -35,10 +103,39 @@ const Index = () => {
   ];
 
   const packages = [
-    { name: "Essential",    price: "2 000+",  days: "2",  pages: "1 page",     lines: ["One-page site", "Mobile-first", "Click-to-call", "Google Business"] },
-    { name: "Starter",      price: "5 000+",  days: "4",  pages: "Up to 5",    lines: ["5 pages", "Service area map", "Quote form", "Reviews block"] },
-    { name: "Professional", price: "10 000+",  days: "7",  pages: "Up to 10",   lines: ["10 pages + blog", "Local SEO setup", "Lead routing", "Booking-ready"], popular: true },
-    { name: "Enterprise",   price: "15 000+", days: "10", pages: "15+ pages",  lines: ["Unlimited pages", "Analytics + tracking", "Priority support", "Custom features"] },
+    {
+      id: "essential",
+      name: "Essential",
+      price: prices.webDesign.essential,
+      days: "2",
+      pages: "1 page",
+      lines: ["One-page site", "Mobile-first", "Click-to-call", "Google Business"],
+    },
+    {
+      id: "starter",
+      name: "Starter",
+      price: prices.webDesign.starter,
+      days: "4",
+      pages: "Up to 5",
+      lines: ["5 pages", "Service area map", "Quote form", "Reviews block"],
+    },
+    {
+      id: "professional",
+      name: "Professional",
+      price: prices.webDesign.professional,
+      days: "7",
+      pages: "Up to 10",
+      lines: ["10 pages + blog", "Local SEO setup", "Lead routing", "Booking-ready"],
+      popular: true,
+    },
+    {
+      id: "enterprise",
+      name: "Enterprise",
+      price: prices.webDesign.enterprise,
+      days: "10",
+      pages: "15+ pages",
+      lines: ["Unlimited pages", "Analytics + tracking", "Priority support", "Custom features"],
+    },
   ];
 
   const usp = [
@@ -49,16 +146,26 @@ const Index = () => {
     { icon: <Target className="h-5 w-5" />, title: "Results-focused execution", body: "Every decision serves the outcome you're trying to drive." },
   ];
 
+  const seoTitle = isSouthAfrica
+    ? "Architeq · Lead-Gen Websites Live in 7 Days · South Africa"
+    : `Architeq · Lead-Gen Websites Live in 7 Days · ${market.shortName}`;
+
+  const seoDescription = isSouthAfrica
+    ? "Gauteng-based web agency building lead-generating websites for South African businesses. Fixed price, live in 7 days. Starting at R2,000+."
+    : `Web agency building lead-generating websites for businesses ${market.regionPhrase}. Fixed price in ${market.currencyCode}, live in 7 days. Starting at ${prices.webDesign.essential}.`;
+
   return (
     <div className="min-h-screen bg-background">
-      <SEO title="Architeq · Lead-Gen Websites Live in 7 Days · South Africa" description="Gauteng-based web agency building lead-generating websites for South African businesses. Fixed price, live in 7 days. Starting at R2,000+." path="/" />
+      <SEO title={seoTitle} description={seoDescription} path="/" />
       {/* ============ HERO ============ */}
       <section className="relative px-6 lg:px-10 pt-8 lg:pt-12 pb-14 lg:pb-20 overflow-hidden">
         <div className="mx-auto max-w-7xl">
           <div className="flex items-center justify-between mb-10 lg:mb-14">
             <span className="plate-label">Live in 7 days — fixed price</span>
             <span className="tabular text-[10px] tracking-[0.2em] uppercase text-muted-foreground hidden sm:inline">
-              Gauteng-based · Serving SA nationwide
+              {isSouthAfrica
+                ? "Gauteng-based · Serving SA nationwide"
+                : `Serving ${market.servingPhrase} · ${market.currencyCode}`}
             </span>
           </div>
 
@@ -94,7 +201,9 @@ const Index = () => {
               </div>
               <div className="rule-thin" />
               <p className="text-[15px] leading-relaxed">
-                Lead-generating websites for South African home-services and local businesses — roofers, HVAC, accounting, pest control and beyond. Built to bring in calls, not awards.
+                {isSouthAfrica
+                  ? "Lead-generating websites for South African home-services and local businesses — roofers, HVAC, accounting, pest control and beyond. Built to bring in calls, not awards."
+                  : `Lead-generating websites for home-services and local businesses ${market.regionPhrase} — roofers, HVAC, accounting, pest control and beyond. Built to bring in calls, not awards.`}
               </p>
             </motion.div>
           </div>
@@ -110,8 +219,8 @@ const Index = () => {
               Get my 7-day quote
               <span className="tabular">→</span>
             </Link>
-            <a href="tel:0694900189" className="btn-ghost-line">
-              <Phone className="h-4 w-4" /> 069 490 0189
+            <a href={phoneHref} className="btn-ghost-line">
+              <Phone className="h-4 w-4" /> {phoneDisplay}
             </a>
             <div className="flex items-center gap-2 text-sm text-muted-foreground sm:ml-auto">
               <div className="flex items-center gap-0.5">
@@ -148,7 +257,9 @@ const Index = () => {
               </h2>
             </div>
             <p className="text-muted-foreground max-w-sm">
-              Six ways we help South African businesses move faster online — from websites to custom software.
+              {isSouthAfrica
+                ? "Six ways we help South African businesses move faster online — from websites to custom software."
+                : `Six ways we help businesses move faster online — from websites to custom software, priced in ${market.currencyCode}.`}
             </p>
           </div>
 
@@ -172,7 +283,7 @@ const Index = () => {
                 <div className="grid grid-cols-2 gap-3 mb-6 pt-4 border-t" style={{ borderColor: "hsl(var(--border))" }}>
                   <div>
                     <p className="text-[10px] tabular tracking-[0.16em] uppercase text-muted-foreground font-semibold mb-1">From</p>
-                    <p className="text-sm font-semibold text-foreground">{s.price}</p>
+                    <p className="text-sm font-semibold text-foreground tabular">{s.price}</p>
                   </div>
                   <div>
                     <p className="text-[10px] tabular tracking-[0.16em] uppercase text-muted-foreground font-semibold mb-1">Timeline</p>
@@ -383,9 +494,12 @@ const Index = () => {
                 <span className="text-muted-foreground">No surprises after sign-off.</span>
               </h2>
             </div>
-            <p className="text-muted-foreground max-w-sm">
-              All packages billed in ZAR. 50% deposit, balance on launch. One revision round included. Hosting is included with any monthly website care plan.
-            </p>
+            <div className="max-w-sm space-y-3">
+              <p className="text-muted-foreground">
+                All packages billed in {market.currencyCode}. 50% deposit, balance on launch. One revision round included. Hosting is included with any monthly website care plan.
+              </p>
+              <LocationSelector variant="inline" />
+            </div>
           </div>
 
           <div className="border-t border-b" style={{ borderColor: "hsl(var(--rule))" }}>
@@ -409,9 +523,11 @@ const Index = () => {
 
                 <div className="col-span-6 lg:col-span-3">
                   <div className="drafting-numeral text-foreground" style={{ fontSize: "clamp(2rem, 3.5vw, 3rem)" }}>
-                    R{p.price}
+                    {p.price}
                   </div>
-                  <p className="text-xs tracking-[0.16em] uppercase text-muted-foreground mt-1 font-semibold">Excl. VAT</p>
+                  <p className="text-xs tracking-[0.16em] uppercase text-muted-foreground mt-1 font-semibold">
+                    {market.taxOrBillingLabel}
+                  </p>
                 </div>
 
                 <div className="col-span-6 lg:col-span-2">
@@ -432,7 +548,7 @@ const Index = () => {
 
                 <div className="col-span-12 lg:col-span-1 lg:text-right">
                   <Link
-                    to="/contact"
+                    to={buildQuotePath("web-design", p.id)}
                     className="inline-flex items-baseline gap-1.5 text-sm font-medium hover:text-primary transition-colors tabular tracking-wide"
                   >
                     Pick<span>→</span>
@@ -443,7 +559,7 @@ const Index = () => {
           </div>
 
           <p className="mt-8 text-sm text-muted-foreground max-w-2xl">
-            Websites scale from a single landing page to 15+ pages. Need an exact figure? Send us the brief — we reply within 24 hours with a fixed quote.
+            Websites scale from a single landing page to 15+ pages. Need an exact figure in {market.currencyCode}? Send us the brief — we reply within 24 hours with a fixed quote.
           </p>
         </div>
       </section>

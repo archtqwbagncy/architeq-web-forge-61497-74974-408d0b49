@@ -5,13 +5,9 @@ import { motion } from "framer-motion";
 import { Check, Mail, ShieldCheck, Zap, Globe, Users, Inbox } from "lucide-react";
 import ServiceContactForm from "@/components/ServiceContactForm";
 import BuiltByArchiteq from "@/components/BuiltByArchiteq";
-
-const packages = [
-  { name: "Single Email Setup", price: "R500+", emails: "1 email address", features: ["Domain email setup", "Gmail send & receive", "Full DNS configuration", "Spam protection", "Delivery testing"] },
-  { name: "Business Starter", price: "R800+", emails: "2–4 email addresses", popular: true, features: ["Everything in Single", "2–4 branded addresses", "info@, sales@, etc.", "Per-mailbox setup", "Full setup testing"] },
-  { name: "Full Business Setup", price: "R2 000+", emails: "5–10 email addresses", features: ["Everything in Starter", "5–10 branded mailboxes", "Team-wide configuration", "DNS hardening", "Priority delivery"] },
-  { name: "Custom Package", price: "Contact us", emails: "10+ mailboxes / custom", features: ["Unlimited business emails", "Custom routing & aliases", "Migration assistance", "Onboarding for your team", "Bespoke configuration"] },
-];
+import { usePricing } from "@/contexts/PricingContext";
+import { buildQuotePath, formatFromPrice } from "@/config/pricing";
+import LocationSelector from "@/components/LocationSelector";
 
 const whatWeDo = [
   "Domain email setup",
@@ -41,9 +37,47 @@ const faqs = [
 ];
 
 const CustomEmail = () => {
+  const { market, prices } = usePricing();
+
+  const packages = [
+    {
+      id: "single",
+      name: "Single Email Setup",
+      price: prices.customEmail.single,
+      emails: "1 email address",
+      features: ["Domain email setup", "Gmail send & receive", "Full DNS configuration", "Spam protection", "Delivery testing"],
+    },
+    {
+      id: "business-starter",
+      name: "Business Starter",
+      price: prices.customEmail.businessStarter,
+      emails: "2–4 email addresses",
+      popular: true,
+      features: ["Everything in Single", "2–4 branded addresses", "info@, sales@, etc.", "Per-mailbox setup", "Full setup testing"],
+    },
+    {
+      id: "full-business",
+      name: "Full Business Setup",
+      price: prices.customEmail.fullBusiness,
+      emails: "5–10 email addresses",
+      features: ["Everything in Starter", "5–10 branded mailboxes", "Team-wide configuration", "DNS hardening", "Priority delivery"],
+    },
+    {
+      id: "custom",
+      name: "Custom Package",
+      price: prices.customEmail.custom,
+      emails: "10+ mailboxes / custom",
+      features: ["Unlimited business emails", "Custom routing & aliases", "Migration assistance", "Onboarding for your team", "Bespoke configuration"],
+    },
+  ];
+
   return (
     <div className="min-h-screen bg-background">
-      <SEO title="Custom Business Email Setup · Gmail-Integrated · From R500+" description="Branded business email on your domain with full Gmail send & receive, DNS configuration, and same-day setup. From R500+." path="/services/custom-email" />
+      <SEO
+        title={`Custom Business Email Setup · Gmail-Integrated · ${formatFromPrice(prices.customEmail.single)}`}
+        description={`Branded business email on your domain with full Gmail send & receive, DNS configuration, and same-day setup. ${formatFromPrice(prices.customEmail.single)}.`}
+        path="/services/custom-email"
+      />
       {/* HERO */}
       <section className="relative px-6 lg:px-10 pt-8 lg:pt-12 pb-14 lg:pb-20 overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
@@ -79,7 +113,7 @@ const CustomEmail = () => {
                 Professional business email setup with zero monthly cost. Branded addresses on your domain, integrated with Gmail, fully tested and live in under 24 hours.
               </p>
               <div className="flex flex-wrap gap-3">
-                <Link to="/contact" className="btn-ember">Get Professional Email <span className="tabular">→</span></Link>
+                <Link to={buildQuotePath("custom-email")} className="btn-ember">Get Professional Email <span className="tabular">→</span></Link>
                 <a href="#packages" className="btn-ghost-line">See pricing</a>
               </div>
             </motion.div>
@@ -128,13 +162,18 @@ const CustomEmail = () => {
                 Once-off setup. <span className="text-muted-foreground">Zero monthly fees.</span>
               </h2>
             </div>
-            <p className="text-muted-foreground max-w-sm">Fully set up in under 24 hours. Pricing in ZAR, billed once on completion.</p>
+            <div className="max-w-sm space-y-3">
+              <p className="text-muted-foreground">
+                Fully set up in under 24 hours. Pricing in {market.currencyCode}, billed once on completion.
+              </p>
+              <LocationSelector variant="inline" />
+            </div>
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
             {packages.map((p, i) => (
               <motion.div
-                key={p.name}
+                key={p.id}
                 initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
@@ -146,7 +185,7 @@ const CustomEmail = () => {
                 )}
                 <h3 className="text-base font-semibold mb-1">{p.name}</h3>
                 <p className="text-xs tabular tracking-wider uppercase text-muted-foreground mb-4">{p.emails}</p>
-                <div className="drafting-numeral text-foreground mb-5" style={{ fontSize: "clamp(2rem, 3vw, 2.5rem)" }}>{p.price}</div>
+                <div className="drafting-numeral text-foreground mb-5" style={{ fontSize: "clamp(1.75rem, 2.7vw, 2.5rem)" }}>{p.price}</div>
                 <ul className="space-y-2.5 mb-6 min-h-[140px]">
                   {p.features.map((f, j) => (
                     <li key={j} className="flex items-start gap-2 text-sm">
@@ -155,7 +194,7 @@ const CustomEmail = () => {
                     </li>
                   ))}
                 </ul>
-                <Link to="/contact" className="block text-center w-full rounded-full py-2.5 text-sm font-medium border border-foreground hover:bg-foreground hover:text-background transition-colors">
+                <Link to={buildQuotePath("custom-email", p.id)} className="block text-center w-full rounded-full py-2.5 text-sm font-medium border border-foreground hover:bg-foreground hover:text-background transition-colors">
                   Get this package
                 </Link>
               </motion.div>
@@ -235,10 +274,16 @@ const CustomEmail = () => {
               Ready for a<br /><span className="text-primary">branded inbox?</span>
             </h2>
             <p className="mt-6 text-muted-foreground text-lg max-w-md">
-              Send us your domain and we'll come back with the exact package and a 24-hour setup plan.
+              Send us your domain and we'll come back with the exact package ({prices.customEmail.single} – {prices.customEmail.fullBusiness}) and a 24-hour setup plan.
             </p>
           </div>
-          <ServiceContactForm service="Custom Email Setup" heading="Get professional email" subheading="Tell us about your domain — we reply within 24 hours." />
+          <ServiceContactForm
+            service="Custom Email Setup"
+            serviceId="custom-email"
+            defaultPackageId="business-starter"
+            heading="Get professional email"
+            subheading="Tell us about your domain — we reply within 24 hours."
+          />
         </div>
       </section>
 

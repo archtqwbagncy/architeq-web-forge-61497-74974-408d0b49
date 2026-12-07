@@ -6,8 +6,11 @@ import { Star, ArrowUpRight } from "lucide-react";
 import { motion } from "framer-motion";
 import { fadeUp } from "@/lib/animations";
 import PartnersBand from "@/components/PartnersBand";
+import { usePricing } from "@/contexts/PricingContext";
 
 const ClientShowcase = () => {
+  const { isSouthAfrica, market } = usePricing();
+
   const clientLogos = [
     "Home of Accounting Consulting", "Katthales Holdings", "H&N House of Beauty", "Lumavu Trading Enterprises",
     "GT Testing Civil & Construction", "KTL Makeup Glam", "908 Event-Quip Hire", "MusicEar",
@@ -31,7 +34,15 @@ const ClientShowcase = () => {
 
   return (
     <div className="min-h-screen">
-      <SEO title="Clients & 5-Star Google Reviews · Architeq Web Agency" description="See the South African businesses we've built for and read verified 5-star Google reviews from Architeq clients." path="/clients" />
+      <SEO
+        title="Clients & 5-Star Google Reviews · Architeq Web Agency"
+        description={
+          isSouthAfrica
+            ? "See the South African businesses we've built for and read verified 5-star Google reviews from Architeq clients."
+            : `See the businesses we've built for and read verified 5-star Google reviews from Architeq clients · Serving ${market.shortName} (${market.currencyCode}).`
+        }
+        path="/clients"
+      />
       {/* Hero */}
       <section className="relative py-14 lg:py-20 overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">

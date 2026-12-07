@@ -5,24 +5,9 @@ import { motion } from "framer-motion";
 import { Check, Rocket, Smartphone, ShieldCheck, Layers, Sparkles } from "lucide-react";
 import ServiceContactForm from "@/components/ServiceContactForm";
 import BuiltByArchiteq from "@/components/BuiltByArchiteq";
-
-const packages = [
-  {
-    name: "Starter MVP",
-    price: "R25 000+",
-    timeline: "2–4 Weeks",
-    cta: "Start My MVP",
-    suitable: ["Booking systems", "Customer portals", "Membership websites", "Business dashboards", "Online platforms"],
-  },
-  {
-    name: "Growth Platform",
-    price: "R60 000+",
-    timeline: "4–8 Weeks",
-    popular: true,
-    cta: "Build My Platform",
-    suitable: ["Larger customer platforms", "Subscription businesses", "Multi-user systems", "Advanced online platforms", "Businesses preparing to scale"],
-  },
-];
+import { usePricing } from "@/contexts/PricingContext";
+import { buildQuotePath, formatFromPrice } from "@/config/pricing";
+import LocationSelector from "@/components/LocationSelector";
 
 const process = [
   { title: "Discovery", body: "Map the core problem, users and must-have features. No scope bloat." },
@@ -50,9 +35,35 @@ const faqs = [
 ];
 
 const SaasMvp = () => {
+  const { market, prices, isSouthAfrica } = usePricing();
+
+  const packages = [
+    {
+      id: "starter-mvp",
+      name: "Starter MVP",
+      price: prices.saasMvp.starterMvp,
+      timeline: "2–4 Weeks",
+      cta: "Start My MVP",
+      suitable: ["Booking systems", "Customer portals", "Membership websites", "Business dashboards", "Online platforms"],
+    },
+    {
+      id: "growth-platform",
+      name: "Growth Platform",
+      price: prices.saasMvp.growthPlatform,
+      timeline: "4–8 Weeks",
+      popular: true,
+      cta: "Build My Platform",
+      suitable: ["Larger customer platforms", "Subscription businesses", "Multi-user systems", "Advanced online platforms", "Businesses preparing to scale"],
+    },
+  ];
+
   return (
     <div className="min-h-screen bg-background">
-      <SEO title="SaaS & MVP Development South Africa · From R25,000+" description="Launch your booking system, customer portal, or SaaS MVP in weeks. Scalable foundations, modern stack, fixed-scope pricing from R25,000+." path="/services/saas-mvp" />
+      <SEO
+        title={`SaaS & MVP Development${isSouthAfrica ? " South Africa" : ""} · ${formatFromPrice(prices.saasMvp.starterMvp)}`}
+        description={`Launch your booking system, customer portal, or SaaS MVP in weeks. Scalable foundations, modern stack, fixed-scope pricing from ${prices.saasMvp.starterMvp}.`}
+        path="/services/saas-mvp"
+      />
       {/* HERO */}
       <section className="relative px-6 lg:px-10 pt-8 lg:pt-12 pb-14 lg:pb-20 overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
@@ -62,7 +73,7 @@ const SaasMvp = () => {
           <div className="flex items-center justify-between mb-10">
             <span className="plate-label">SaaS & MVP Development</span>
             <span className="tabular text-[10px] tracking-[0.2em] uppercase text-muted-foreground hidden sm:inline">
-              From R25 000 · 2–4 weeks
+              {formatFromPrice(prices.saasMvp.starterMvp)} · 2–4 weeks
             </span>
           </div>
 
@@ -90,7 +101,7 @@ const SaasMvp = () => {
                 Turn your business idea into a working online platform in weeks. Booking systems, customer portals, dashboards and subscription products — built to launch and scale.
               </p>
               <div className="flex flex-wrap gap-3">
-                <Link to="/contact" className="btn-ember">Build my platform <span className="tabular">→</span></Link>
+                <Link to={buildQuotePath("saas-mvp")} className="btn-ember">Build my platform <span className="tabular">→</span></Link>
                 <a href="#packages" className="btn-ghost-line">See packages</a>
               </div>
             </motion.div>
@@ -110,13 +121,18 @@ const SaasMvp = () => {
                 Two ways to launch.
               </h2>
             </div>
-            <p className="text-muted-foreground max-w-sm">Fixed scope, fixed price. 50% deposit, balance on launch. ZAR.</p>
+            <div className="max-w-sm space-y-3">
+              <p className="text-muted-foreground">
+                Fixed scope, fixed price. 50% deposit, balance on launch. {market.currencyCode}.
+              </p>
+              <LocationSelector variant="inline" />
+            </div>
           </div>
 
           <div className="grid md:grid-cols-2 gap-6">
             {packages.map((p, i) => (
               <motion.div
-                key={p.name}
+                key={p.id}
                 initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -140,7 +156,7 @@ const SaasMvp = () => {
                     </li>
                   ))}
                 </ul>
-                <Link to="/contact" className="btn-ember w-full justify-center">{p.cta} <span className="tabular">→</span></Link>
+                <Link to={buildQuotePath("saas-mvp", p.id)} className="btn-ember w-full justify-center">{p.cta} <span className="tabular">→</span></Link>
               </motion.div>
             ))}
           </div>
@@ -239,10 +255,16 @@ const SaasMvp = () => {
               <br /><span className="text-primary">Let's ship it.</span>
             </h2>
             <p className="mt-6 text-muted-foreground text-lg max-w-md">
-              Tell us about the platform you want to launch. We'll come back with a scoped plan and timeline.
+              Tell us about the platform you want to launch. We'll come back with a scoped plan and timeline ({prices.saasMvp.starterMvp} – {prices.saasMvp.growthPlatform}).
             </p>
           </div>
-          <ServiceContactForm service="SaaS & MVP Development" heading="Start your MVP" subheading="Share your idea — we reply within 24 hours." />
+          <ServiceContactForm
+            service="SaaS & MVP Development"
+            serviceId="saas-mvp"
+            defaultPackageId="starter-mvp"
+            heading="Start your MVP"
+            subheading="Share your idea — we reply within 24 hours."
+          />
         </div>
       </section>
 

@@ -3,6 +3,8 @@ import { Link, useLocation } from "react-router-dom";
 import { Menu, X, Phone } from "lucide-react";
 import { ModeToggle } from "@/components/ModeToggle";
 import { useTheme } from "@/components/ThemeProvider";
+import { usePricing } from "@/contexts/PricingContext";
+import { formatFromPrice } from "@/config/pricing";
 import { AnimatePresence, motion } from "framer-motion";
 
 const Header = () => {
@@ -10,6 +12,7 @@ const Header = () => {
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
   const { theme } = useTheme();
+  const { market, prices, isSouthAfrica, phoneDisplay, phoneHref } = usePricing();
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 12);
@@ -26,15 +29,44 @@ const Header = () => {
   ];
 
   const serviceItems = [
-    { name: "Web Design", href: "/services/web-design", desc: "Lead-gen websites in 7 days" },
-    { name: "Custom Email", href: "/services/custom-email", desc: "Branded business inboxes" },
-    { name: "SaaS & MVP", href: "/services/saas-mvp", desc: "Launch your platform fast" },
-    { name: "Custom Software", href: "/services/custom-software", desc: "Built around your workflows" },
-    { name: "All services", href: "/services", desc: "Full service menu" },
+    {
+      name: "Web Design",
+      href: "/services/web-design",
+      desc: "Lead-gen websites in 7 days",
+      price: formatFromPrice(prices.webDesign.essential),
+    },
+    {
+      name: "Custom Email",
+      href: "/services/custom-email",
+      desc: "Branded business inboxes",
+      price: formatFromPrice(prices.customEmail.single),
+    },
+    {
+      name: "SaaS & MVP",
+      href: "/services/saas-mvp",
+      desc: "Launch your platform fast",
+      price: formatFromPrice(prices.saasMvp.starterMvp),
+    },
+    {
+      name: "Custom Software",
+      href: "/services/custom-software",
+      desc: "Built around your workflows",
+      price: formatFromPrice(prices.customSoftware.business),
+    },
+    {
+      name: "All services",
+      href: "/services",
+      desc: `Full service menu · ${market.currencyCode}`,
+      price: undefined,
+    },
   ];
 
   const isActive = (path: string) => location.pathname === path;
   const logoSrc = theme === "dark" ? "/logo-dark.png" : "/logo-light.png";
+
+  const utilityOriginText = isSouthAfrica
+    ? "Architeq Web Agency · Est. 2022 · Gauteng, ZA · Nationwide"
+    : `Architeq Web Agency · Est. 2022 · ${market.shortName} · ${market.currencyCode}`;
 
   return (
     <header
@@ -47,12 +79,12 @@ const Header = () => {
     >
       {/* Top utility strip */}
       <div className="hidden md:flex items-center justify-between px-6 lg:px-10 py-2 text-[10px] tracking-[0.18em] uppercase font-semibold tabular border-b" style={{ borderColor: "hsl(var(--border))" }}>
-        <span>Architeq Web Agency · Est. 2022 · Gauteng, ZA · Nationwide</span>
+        <span>{utilityOriginText}</span>
         <span className="flex items-center gap-5">
           <span>Live in 7 days</span>
           <span>·</span>
-          <a href="tel:0694900189" className="hover:text-primary transition-colors inline-flex items-center gap-1.5">
-            <Phone className="h-3 w-3" /> 069 490 0189
+          <a href={phoneHref} className="hover:text-primary transition-colors inline-flex items-center gap-1.5">
+            <Phone className="h-3 w-3" /> {phoneDisplay}
           </a>
         </span>
       </div>
@@ -83,7 +115,7 @@ const Header = () => {
                 {isServices && (
                   <div className="absolute left-0 top-full pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
                     <div
-                      className="w-72 border bg-background shadow-xl overflow-hidden"
+                      className="w-80 border bg-background shadow-xl overflow-hidden"
                       style={{ borderColor: "hsl(var(--border))" }}
                     >
                       {serviceItems.map((s) => (
@@ -93,7 +125,17 @@ const Header = () => {
                           className="block px-4 py-3 border-b last:border-b-0 hover:bg-muted transition-colors"
                           style={{ borderColor: "hsl(var(--border))" }}
                         >
-                          <div className="text-sm font-medium">{s.name}</div>
+                          <div className="flex items-baseline justify-between gap-3">
+                            <span className="text-sm font-medium">{s.name}</span>
+                            {s.price && (
+                              <span
+                                data-testid={`nav-price-${s.href.split("/").pop()}`}
+                                className="tabular text-xs font-semibold text-primary shrink-0"
+                              >
+                                {s.price}
+                              </span>
+                            )}
+                          </div>
                           <div className="text-xs text-muted-foreground mt-0.5">{s.desc}</div>
                         </Link>
                       ))}
@@ -115,7 +157,7 @@ const Header = () => {
 
         {/* Mobile */}
         <div className="md:hidden flex items-center gap-2">
-          <a href="tel:0694900189" className="btn-ember text-[13px] py-2 px-3.5">
+          <a href={phoneHref} className="btn-ember text-[13px] py-2 px-3.5">
             <Phone className="h-3.5 w-3.5" /> Call
           </a>
           <button
@@ -157,9 +199,10 @@ const Header = () => {
                           key={s.href}
                           to={s.href}
                           onClick={() => setIsMenuOpen(false)}
-                          className="py-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
+                          className="py-2 flex items-center justify-between text-sm text-muted-foreground hover:text-foreground transition-colors"
                         >
-                          → {s.name}
+                          <span>→ {s.name}</span>
+                          {s.price && <span className="tabular text-xs font-semibold text-primary">{s.price}</span>}
                         </Link>
                       ))}
                     </div>

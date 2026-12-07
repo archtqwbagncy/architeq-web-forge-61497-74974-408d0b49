@@ -1,9 +1,24 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { Instagram, Linkedin, Phone, Mail, MapPin } from "lucide-react";
+import { usePricing } from "@/contexts/PricingContext";
+import LocationSelector from "@/components/LocationSelector";
 
 const Footer = () => {
   const year = new Date().getFullYear();
+  const { market, prices, isSouthAfrica, phoneDisplay, phoneHref } = usePricing();
+
+  const serviceAreaText = isSouthAfrica
+    ? "Gauteng, South Africa — serving SA nationwide"
+    : `South Africa — serving ${market.servingPhrase}`;
+
+  const footerDescription = isSouthAfrica
+    ? "Websites built for South African trades and home-services operators. Quote-ready in 7 days. Built to bring in calls."
+    : `Websites built for trades and service businesses ${market.regionPhrase}${market.id === "INTL" ? "" : " and worldwide"}. Fixed ${market.currencyCode} pricing, quote-ready in 7 days.`;
+
+  const footerOriginNote = isSouthAfrica
+    ? "Built in Gauteng · Serving South Africa nationwide"
+    : `Built in South Africa · Pricing in ${market.currencyCode}`;
 
   return (
     <footer className="bg-background border-t" style={{ borderColor: "hsl(var(--rule))" }}>
@@ -11,7 +26,9 @@ const Footer = () => {
       <section className="px-6 lg:px-10 pt-8 lg:pt-12 pb-16">
         <div className="mx-auto max-w-7xl">
           <div className="flex items-center justify-between mb-8">
-            <span className="plate-label">Get a fixed 7-day quote</span>
+            <span className="plate-label">
+              Get a fixed 7-day quote · From {prices.webDesign.essential}
+            </span>
             <span className="tabular text-[10px] tracking-[0.2em] uppercase text-muted-foreground">
               Reply within 24 hrs · Mon–Sat
             </span>
@@ -25,15 +42,15 @@ const Footer = () => {
             </h2>
             <div className="flex flex-col gap-4">
               <p className="text-muted-foreground text-lg max-w-md">
-                Tell us about your trade. We'll send back a fixed quote and a 7-day delivery plan — no sales call required.
+                Tell us about your trade. We'll send back a fixed quote ({prices.webDesign.essential} – {prices.webDesign.enterprise}) and a 7-day delivery plan — no sales call required.
               </p>
               <div className="flex flex-wrap gap-3 pt-2">
                 <Link to="/contact" className="btn-ember">
                   Request a quote
                   <span className="tabular">→</span>
                 </Link>
-                <a href="tel:0694900189" className="btn-ghost-line">
-                  <Phone className="h-4 w-4" /> 069 490 0189
+                <a href={phoneHref} className="btn-ghost-line">
+                  <Phone className="h-4 w-4" /> {phoneDisplay}
                 </a>
               </div>
             </div>
@@ -51,8 +68,7 @@ const Footer = () => {
               Architeq<span className="text-primary">.</span>
             </Link>
             <p className="mt-4 text-sm text-muted-foreground max-w-sm leading-relaxed">
-              Websites built for South African trades and home-services operators.
-              Quote-ready in 7 days. Built to bring in calls.
+              {footerDescription}
             </p>
             <div className="mt-6 flex items-center gap-4">
               <a
@@ -103,7 +119,7 @@ const Footer = () => {
             <ul className="space-y-3 text-[15px]">
               <li className="flex items-start gap-3">
                 <Phone className="h-4 w-4 mt-1 shrink-0 text-muted-foreground" />
-                <a href="tel:0694900189" className="tabular hover:text-primary transition-colors">069 490 0189</a>
+                <a href={phoneHref} className="tabular hover:text-primary transition-colors">{phoneDisplay}</a>
               </li>
               <li className="flex items-start gap-3">
                 <Mail className="h-4 w-4 mt-1 shrink-0 text-muted-foreground" />
@@ -111,19 +127,22 @@ const Footer = () => {
               </li>
               <li className="flex items-start gap-3">
                 <MapPin className="h-4 w-4 mt-1 shrink-0 text-muted-foreground" />
-                <span className="text-muted-foreground">Gauteng, South Africa — serving SA nationwide</span>
+                <span className="text-muted-foreground">{serviceAreaText}</span>
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="mt-12 pt-6 border-t flex flex-col md:flex-row justify-between gap-3" style={{ borderColor: "hsl(var(--border))" }}>
+        <div className="mt-12 pt-6 border-t flex flex-col md:flex-row md:items-center justify-between gap-4" style={{ borderColor: "hsl(var(--border))" }}>
           <p className="text-xs text-muted-foreground tabular tracking-wider">
             © {year} Architeq Web Agency — All rights reserved
           </p>
-          <p className="text-xs text-muted-foreground tabular tracking-wider">
-            Built in Gauteng · Serving South Africa nationwide
-          </p>
+          <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6">
+            <p className="text-xs text-muted-foreground tabular tracking-wider">
+              {footerOriginNote}
+            </p>
+            <LocationSelector variant="footer" />
+          </div>
         </div>
       </div>
     </footer>

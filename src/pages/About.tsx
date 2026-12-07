@@ -2,12 +2,15 @@ import React from "react";
 import SEO from "@/components/SEO";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { ArrowUpRight, ArrowRight, Calendar, Users, Settings, Check } from "lucide-react";
+import { ArrowUpRight, ArrowRight, Calendar, Users, Settings } from "lucide-react";
 import { motion } from "framer-motion";
 import { fadeUp } from "@/lib/animations";
 import PartnersBand from "@/components/PartnersBand";
+import { usePricing } from "@/contexts/PricingContext";
 
 const About = () => {
+  const { market, prices, isSouthAfrica } = usePricing();
+
   const values = [
     { icon: <Calendar className="h-6 w-6" />, title: "Speed & Efficiency", description: "We deliver and launch websites within 7 days, without compromising quality." },
     { icon: <Users className="h-6 w-6" />, title: "Client-First Approach", description: "Your success is our priority. We listen, understand, and deliver exactly what you need." },
@@ -23,7 +26,15 @@ const About = () => {
 
   return (
     <div className="min-h-screen">
-      <SEO title="About Architeq · Gauteng Web Agency Building 7-Day Sites" description="Who we are, how we work, and why South African businesses choose Architeq to ship lead-generating websites in a week." path="/about" />
+      <SEO
+        title={`About Architeq · ${isSouthAfrica ? "Gauteng Web Agency Building 7-Day Sites" : `7-Day Web Agency · Serving ${market.shortName}`}`}
+        description={
+          isSouthAfrica
+            ? "Who we are, how we work, and why South African businesses choose Architeq to ship lead-generating websites in a week."
+            : `Who we are, how we work, and why businesses ${market.regionPhrase} choose Architeq to ship lead-generating websites in a week from ${prices.webDesign.essential}.`
+        }
+        path="/about"
+      />
       {/* Hero */}
       <section className="relative py-14 lg:py-20 overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">

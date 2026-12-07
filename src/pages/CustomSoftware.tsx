@@ -5,24 +5,9 @@ import { motion } from "framer-motion";
 import { Check, Cpu, TrendingUp, Workflow, Building2, ShieldCheck } from "lucide-react";
 import ServiceContactForm from "@/components/ServiceContactForm";
 import BuiltByArchiteq from "@/components/BuiltByArchiteq";
-
-const packages = [
-  {
-    name: "Business Software",
-    price: "R35 000+",
-    timeline: "3–6 Weeks",
-    cta: "Get Started",
-    suitable: ["Staff management systems", "Inventory tracking", "Customer management", "Internal business tools", "Custom dashboards"],
-  },
-  {
-    name: "Advanced Software Solutions",
-    price: "R80 000+",
-    timeline: "6–16 Weeks",
-    popular: true,
-    cta: "Request A Quote",
-    suitable: ["Large business systems", "Multi-location businesses", "Advanced automation", "Custom company platforms", "Large-scale online systems"],
-  },
-];
+import { usePricing } from "@/contexts/PricingContext";
+import { buildQuotePath, formatFromPrice } from "@/config/pricing";
+import LocationSelector from "@/components/LocationSelector";
 
 const process = [
   { title: "Consultation", body: "We learn your business, workflows and what's slowing you down." },
@@ -50,9 +35,35 @@ const faqs = [
 ];
 
 const CustomSoftware = () => {
+  const { market, prices } = usePricing();
+
+  const packages = [
+    {
+      id: "business",
+      name: "Business Software",
+      price: prices.customSoftware.business,
+      timeline: "3–6 Weeks",
+      cta: "Get Started",
+      suitable: ["Staff management systems", "Inventory tracking", "Customer management", "Internal business tools", "Custom dashboards"],
+    },
+    {
+      id: "advanced",
+      name: "Advanced Software Solutions",
+      price: prices.customSoftware.advanced,
+      timeline: "6–16 Weeks",
+      popular: true,
+      cta: "Request A Quote",
+      suitable: ["Large business systems", "Multi-location businesses", "Advanced automation", "Custom company platforms", "Large-scale online systems"],
+    },
+  ];
+
   return (
     <div className="min-h-screen bg-background">
-      <SEO title="Custom Software Development · Internal Tools & Automation" description="Custom software built around your workflows — internal tools, automation, dashboards, integrations. From R35,000+." path="/services/custom-software" />
+      <SEO
+        title="Custom Software Development · Internal Tools & Automation"
+        description={`Custom software built around your workflows — internal tools, automation, dashboards, integrations. ${formatFromPrice(prices.customSoftware.business)}.`}
+        path="/services/custom-software"
+      />
       {/* HERO */}
       <section className="relative px-6 lg:px-10 pt-8 lg:pt-12 pb-14 lg:pb-20 overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
@@ -62,7 +73,7 @@ const CustomSoftware = () => {
           <div className="flex items-center justify-between mb-10">
             <span className="plate-label">Custom Software Development</span>
             <span className="tabular text-[10px] tracking-[0.2em] uppercase text-muted-foreground hidden sm:inline">
-              From R35 000 · 3–6 weeks
+              {formatFromPrice(prices.customSoftware.business)} · 3–6 weeks
             </span>
           </div>
 
@@ -90,7 +101,7 @@ const CustomSoftware = () => {
                 Custom software designed around your goals, processes and workflows. Internal tools, dashboards, automation and full-scale company platforms — engineered to fit, not compromise.
               </p>
               <div className="flex flex-wrap gap-3">
-                <Link to="/contact" className="btn-ember">Get a software quote <span className="tabular">→</span></Link>
+                <Link to={buildQuotePath("custom-software")} className="btn-ember">Get a software quote <span className="tabular">→</span></Link>
                 <a href="#packages" className="btn-ghost-line">See packages</a>
               </div>
             </motion.div>
@@ -110,13 +121,18 @@ const CustomSoftware = () => {
                 Scoped to your business.
               </h2>
             </div>
-            <p className="text-muted-foreground max-w-sm">Pricing scales with complexity. 50% deposit to start, balance against milestones. ZAR.</p>
+            <div className="max-w-sm space-y-3">
+              <p className="text-muted-foreground">
+                Pricing scales with complexity. 50% deposit to start, balance against milestones. {market.currencyCode}.
+              </p>
+              <LocationSelector variant="inline" />
+            </div>
           </div>
 
           <div className="grid md:grid-cols-2 gap-6">
             {packages.map((p, i) => (
               <motion.div
-                key={p.name}
+                key={p.id}
                 initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -140,7 +156,7 @@ const CustomSoftware = () => {
                     </li>
                   ))}
                 </ul>
-                <Link to="/contact" className="btn-ember w-full justify-center">{p.cta} <span className="tabular">→</span></Link>
+                <Link to={buildQuotePath("custom-software", p.id)} className="btn-ember w-full justify-center">{p.cta} <span className="tabular">→</span></Link>
               </motion.div>
             ))}
           </div>
@@ -238,10 +254,16 @@ const CustomSoftware = () => {
               Custom software,<br /><span className="text-primary">scoped properly.</span>
             </h2>
             <p className="mt-6 text-muted-foreground text-lg max-w-md">
-              Tell us about your workflows. We'll come back with a scoped plan and a fixed quote.
+              Tell us about your workflows. We'll come back with a scoped plan and a fixed quote ({prices.customSoftware.business} – {prices.customSoftware.advanced}).
             </p>
           </div>
-          <ServiceContactForm service="Custom Software Development" heading="Request a quote" subheading="Tell us about your business — we reply within 24 hours." />
+          <ServiceContactForm
+            service="Custom Software Development"
+            serviceId="custom-software"
+            defaultPackageId="business"
+            heading="Request a quote"
+            subheading="Tell us about your business — we reply within 24 hours."
+          />
         </div>
       </section>
 

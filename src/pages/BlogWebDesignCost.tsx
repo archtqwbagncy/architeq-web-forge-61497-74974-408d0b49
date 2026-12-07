@@ -6,6 +6,9 @@ import { Button } from "@/components/ui/button";
 import { ArrowUpRight, Check } from "lucide-react";
 import { motion } from "framer-motion";
 import { fadeUp } from "@/lib/animations";
+import { usePricing } from "@/contexts/PricingContext";
+import { buildQuotePath } from "@/config/pricing";
+import LocationSelector from "@/components/LocationSelector";
 
 const SITE = "https://architeq.co.za";
 const PATH = "/blog/web-design-cost-south-africa";
@@ -37,25 +40,27 @@ const tiers = [
   },
 ];
 
-const factors = [
-  { title: "Number of pages", body: "More pages means more design, more copy, and more SEO work. Most local businesses need between 3 and 8 pages." },
-  { title: "Custom design vs template", body: "Templates are faster and cheaper. A fully custom design takes longer but matches your brand exactly." },
-  { title: "Copywriting", body: "If you write the words yourself, you save money. If the agency writes them for you, expect to add R1,500 to R6,000." },
-  { title: "Photography", body: "Stock photos are free or cheap. A short brand shoot in Gauteng starts around R2,500." },
-  { title: "Functionality", body: "Booking systems, payments, member logins and integrations all add cost. A simple contact form does not." },
-  { title: "Hosting & domain", body: "Expect R150 to R350 a month for hosting and R150 to R250 a year for a .co.za domain. Our care plans from R300/month include hosting." },
-  { title: "Ongoing maintenance", body: "Updates, backups, security and small edits. Skip this and small problems quietly become big ones." },
-];
-
-const faqs = [
-  { q: "How much does a website cost in South Africa in 2026?", a: "A simple one-page site starts around R2,000. Most small businesses spend between R5,000 and R15,000 for a complete site. Custom builds and online stores typically run R20,000 to R45,000 or more." },
-  { q: "Why are some web design quotes so cheap?", a: "Very low quotes often skip strategy, SEO, mobile testing, hosting and support. You get a site that exists but does not bring in work. Always ask what is included and what happens after launch." },
-  { q: "Do I pay monthly or once-off?", a: "At Architeq the build is a once-off fixed price. Hosting, domain and maintenance are monthly from R300. You own the site." },
-  { q: "How long does it take?", a: "We deliver in 7 days. The average is 5 days once we have your content and brand details." },
-  { q: "Do I need a designer and a developer?", a: "Not with us. One team handles design, build, copy structure, SEO and launch under one fixed quote." },
-];
-
 export default function BlogWebDesignCost() {
+  const { market, prices, isSouthAfrica } = usePricing();
+
+  const factors = [
+    { title: "Number of pages", body: "More pages means more design, more copy, and more SEO work. Most local businesses need between 3 and 8 pages." },
+    { title: "Custom design vs template", body: "Templates are faster and cheaper. A fully custom design takes longer but matches your brand exactly." },
+    { title: "Copywriting", body: "If you write the words yourself, you save money. If the agency writes them for you, expect to add R1,500 to R6,000." },
+    { title: "Photography", body: "Stock photos are free or cheap. A short brand shoot in Gauteng starts around R2,500." },
+    { title: "Functionality", body: "Booking systems, payments, member logins and integrations all add cost. A simple contact form does not." },
+    { title: "Hosting & domain", body: `Expect R150 to R350 a month for hosting and R150 to R250 a year for a .co.za domain. Our care plans from ${prices.websiteCare.basic} include hosting.` },
+    { title: "Ongoing maintenance", body: "Updates, backups, security and small edits. Skip this and small problems quietly become big ones." },
+  ];
+
+  const faqs = [
+    { q: "How much does a website cost in South Africa in 2026?", a: "A simple one-page site starts around R2,000. Most small businesses spend between R5,000 and R15,000 for a complete site. Custom builds and online stores typically run R20,000 to R45,000 or more." },
+    { q: "Why are some web design quotes so cheap?", a: "Very low quotes often skip strategy, SEO, mobile testing, hosting and support. You get a site that exists but does not bring in work. Always ask what is included and what happens after launch." },
+    { q: "Do I pay monthly or once-off?", a: `At Architeq the build is a once-off fixed price (from ${prices.webDesign.essential} in ${market.currencyCode}). Hosting, domain and maintenance are monthly from ${prices.websiteCare.basic}. You own the site.` },
+    { q: "How long does it take?", a: "We deliver in 7 days. The average is 5 days once we have your content and brand details." },
+    { q: "Do I need a designer and a developer?", a: "Not with us. One team handles design, build, copy structure, SEO and launch under one fixed quote." },
+  ];
+
   const breadcrumbLd = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -124,6 +129,20 @@ export default function BlogWebDesignCost() {
           </motion.div>
         </div>
       </section>
+
+      {!isSouthAfrica && (
+        <section className="pb-10">
+          <div className="container mx-auto px-6 lg:px-8 max-w-4xl">
+            <div className="rounded-2xl border border-primary/30 bg-primary/[0.04] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <p className="text-sm text-muted-foreground">
+                Reading from <strong className="text-foreground">{market.shortName}</strong>? This guide covers local South African market benchmarks (ZAR). Architeq's packages for your region start at{" "}
+                <strong className="text-foreground">{prices.webDesign.essential}</strong> ({market.currencyCode}).
+              </p>
+              <LocationSelector variant="inline" className="shrink-0" />
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Quick summary */}
       <section className="py-10 lg:py-14 border-t border-border/30">
@@ -213,11 +232,11 @@ export default function BlogWebDesignCost() {
         <div className="container mx-auto px-6 lg:px-8 max-w-4xl text-center">
           <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-5">Want a real, fixed quote?</h2>
           <p className="text-lg text-muted-foreground mb-8 max-w-2xl mx-auto">
-            Tell us what you do. We'll send back a fixed price and a 7-day plan — no sales call required.
+            Tell us what you do. We'll send back a fixed price in {market.currencyCode} (from {prices.webDesign.essential}) and a 7-day plan — no sales call required.
           </p>
           <div className="flex flex-wrap justify-center gap-3">
             <Button asChild className="rounded-full h-12 px-7 text-sm font-medium bg-foreground text-background hover:bg-foreground/90 gap-2">
-              <Link to="/contact">Get my quote <ArrowUpRight className="h-3.5 w-3.5" /></Link>
+              <Link to={buildQuotePath("web-design")}>Get my quote <ArrowUpRight className="h-3.5 w-3.5" /></Link>
             </Button>
             <Button asChild variant="outline" className="rounded-full h-12 px-7 text-sm font-medium">
               <Link to="/services/web-design">See web design packages</Link>
