@@ -74,12 +74,12 @@ const ClientShowcase = () => {
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="text-center mb-12">
             <h2 className="text-2xl font-bold tracking-tight">Proud to Work With</h2>
           </motion.div>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 max-w-4xl mx-auto">
             {clientLogos.map((logo, index) => (
               <motion.div key={index} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={index}
-                className="h-16 flex items-center justify-center rounded-2xl border border-border/30 hover:border-primary/20 transition-all duration-500"
+                className="min-h-16 h-full px-3 sm:px-4 py-3 flex items-center justify-center text-center rounded-2xl border border-border/50 hover:border-primary/30 transition-all duration-500"
               >
-                <span className="text-xs font-medium text-muted-foreground">{logo}</span>
+                <span className="text-xs font-medium text-muted-foreground leading-snug">{logo}</span>
               </motion.div>
             ))}
           </div>
@@ -126,7 +126,13 @@ const ClientShowcase = () => {
           <div className="grid grid-cols-2 lg:grid-cols-4">
             {stats.map((stat, index) => (
               <motion.div key={index} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={index}
-                className={`py-16 text-center ${index < 3 ? "border-r border-border/30" : ""} ${index < 2 ? "max-lg:border-b max-lg:border-border/30" : ""}`}
+                className={`py-12 lg:py-16 px-3 text-center ${
+                  index === 0 || index === 2
+                    ? "border-r border-border/30"
+                    : index === 1
+                      ? "lg:border-r border-border/30"
+                      : ""
+                } ${index < 2 ? "max-lg:border-b max-lg:border-border/30" : ""}`}
               >
                 <div className="text-4xl lg:text-5xl font-bold tracking-tight mb-1">{stat.value}</div>
                 <div className="text-sm text-muted-foreground">{stat.label}</div>

@@ -56,12 +56,12 @@ const PartnersBand: React.FC<PartnersBandProps> = ({ variant = "section" }) => {
           variants={fadeUp}
           className="max-w-6xl mx-auto"
         >
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 lg:p-8 rounded-3xl border border-border/30 bg-muted/20 hover:border-primary/20 transition-all duration-500">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 lg:p-8 rounded-3xl border border-border/50 bg-muted/20 hover:border-primary/20 transition-all duration-500">
             <div className="flex items-start sm:items-center gap-4">
               <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-primary/10 text-primary shrink-0">
                 <Handshake className="h-5 w-5" />
               </div>
-              <div>
+              <div className="min-w-0">
                 <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground block mb-1">
                   Our Partners
                 </span>
@@ -69,7 +69,7 @@ const PartnersBand: React.FC<PartnersBandProps> = ({ variant = "section" }) => {
                   {PARTNERS.map((partner) => (
                     <span
                       key={partner}
-                      className="text-lg font-semibold tracking-tight text-foreground"
+                      className="text-base sm:text-lg font-semibold tracking-tight text-foreground leading-snug"
                     >
                       {partner}
                     </span>

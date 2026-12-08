@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X, Phone } from "lucide-react";
 import { ModeToggle } from "@/components/ModeToggle";
@@ -9,16 +9,9 @@ import { AnimatePresence, motion } from "framer-motion";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
   const { theme } = useTheme();
   const { market, prices, isSouthAfrica, phoneDisplay, phoneHref } = usePricing();
-
-  useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 12);
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
 
   const nav = [
     { name: "Services", href: "/services" },
@@ -72,8 +65,7 @@ const Header = () => {
     <header
       className="sticky top-0 z-50 transition-colors duration-300"
       style={{
-        background: scrolled ? "hsl(var(--background) / 0.85)" : "hsl(var(--background))",
-        backdropFilter: scrolled ? "blur(8px)" : "none",
+        background: "hsl(var(--background))",
         borderBottom: "1px solid hsl(var(--rule))",
       }}
     >
@@ -91,7 +83,12 @@ const Header = () => {
 
       <nav className="px-6 lg:px-10 py-4 lg:py-5 flex items-center justify-between gap-6">
         <Link to="/" className="flex items-center shrink-0">
-          <img src={logoSrc} alt="Architeq Web Agency logo" className="h-9 w-auto object-contain" style={{ maxWidth: 180 }} />
+          <img
+            src={logoSrc}
+            alt="Architeq Web Agency logo"
+            className="h-9 w-auto object-contain mix-blend-multiply dark:mix-blend-screen"
+            style={{ maxWidth: 180 }}
+          />
         </Link>
 
         {/* Desktop nav — flat plate links with numerals */}

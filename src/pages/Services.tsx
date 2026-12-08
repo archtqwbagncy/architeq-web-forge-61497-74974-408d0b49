@@ -169,7 +169,7 @@ const Services = () => {
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
             {services.map((service, index) => (
               <motion.div key={index} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={index}
-                className="p-8 rounded-3xl border border-border/30 hover:border-primary/20 transition-all duration-500"
+                className="p-6 sm:p-8 rounded-3xl border border-border/30 hover:border-primary/20 transition-all duration-500 flex flex-col"
               >
                 <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-muted text-foreground mb-5">
                   {service.icon}
@@ -177,15 +177,15 @@ const Services = () => {
                 <h3 className="text-xl font-semibold mb-2">{service.title}</h3>
                 <p className="text-sm text-muted-foreground mb-2">{service.description}</p>
                 <div className="text-2xl font-bold text-primary mb-6 tabular">Starting at {service.startingPrice}</div>
-                <ul className="space-y-3 mb-6">
+                <ul className="space-y-3 mb-6 flex-1">
                   {service.features.map((f, i) => (
                     <li key={i} className="flex items-center text-sm">
                       <Check className="h-4 w-4 text-primary mr-2.5 shrink-0" />{f}
                     </li>
                   ))}
                 </ul>
-                <Button className="w-full rounded-full h-11 text-sm font-medium gap-2" asChild>
-                  <Link to={service.link} aria-label={`Explore ${service.title}`}>Explore {service.title} <ArrowRight className="h-4 w-4" /></Link>
+                <Button className="w-full rounded-full h-auto min-h-11 py-2.5 px-5 text-sm font-medium gap-2 whitespace-normal text-center" asChild>
+                  <Link to={service.link} aria-label={`Explore ${service.title}`}>Explore {service.title} <ArrowRight className="h-4 w-4 shrink-0" /></Link>
                 </Button>
               </motion.div>
             ))}

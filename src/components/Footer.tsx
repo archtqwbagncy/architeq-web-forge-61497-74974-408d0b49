@@ -25,7 +25,7 @@ const Footer = () => {
       {/* Closing CTA */}
       <section className="px-6 lg:px-10 pt-8 lg:pt-12 pb-16">
         <div className="mx-auto max-w-7xl">
-          <div className="flex items-center justify-between mb-8">
+          <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 mb-8">
             <span className="plate-label">
               Get a fixed 7-day quote · From {prices.webDesign.essential}
             </span>
