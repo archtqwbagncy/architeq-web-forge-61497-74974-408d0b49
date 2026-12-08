@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { Handshake } from "lucide-react";
 import { fadeUp } from "@/lib/animations";
 
-export const PARTNERS = ["BOSSMANAGENT (PTY) LTD."] as const;
+export const PARTNERS = ["BOSSMANAGEMENT (PTY) LTD."] as const;
 
 interface PartnersBandProps {
   variant?: "hero" | "section";
